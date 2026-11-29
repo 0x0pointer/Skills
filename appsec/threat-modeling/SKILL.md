@@ -386,6 +386,30 @@ Markdown with all sections:
 ## 10. Retrospective
 ```
 
+### Also REQUIRED: file the threat model as an informational finding
+
+The dashboard's Threat Model menu was removed — the **finding is the entry point**, and the
+finding-detail page renders this markdown (STRIDE tables, RTM, and the ```mermaid diagrams) the
+same way the old Threat Model page did. After writing File 1, file exactly ONE informational
+finding carrying the model:
+
+```
+report(action="finding", data={
+  "title":     "Threat Model: <App Name>",
+  "severity":  "info",
+  "target":    "<primary target URL, or the codebase path for a white-box model>",
+  "description": "<the FULL contents of threat-model-[app-name].md — Executive Summary, the STRIDE
+                  table, the RTM, and the fenced ```mermaid component / data-flow / attack-tree
+                  blocks VERBATIM. The detail page renders this markdown + its diagrams.>",
+  "evidence":  "threat-model-[app-name].md",
+  "tool_used": "threat-modeling"
+})
+```
+
+Keep `severity` = `info` (this is informational, not a vulnerability). Put the complete markdown —
+including the fenced ```mermaid diagrams — in `description` so the finding detail renders the
+diagrams and tables. File it ONCE (same title+target+severity re-files are deduplicated).
+
 ### File 2: `threat-model-[app-name].html`
 
 A self-contained styled HTML report. Use this template — inline all CSS/JS so it works without a server:
