@@ -1,0 +1,8 @@
+{
+  "output": "blob://sha256/c7ee98e0d9ea49fe463699dca3af8a3310a17269e647c50bd89182b9d89f3883",
+  "exit_code": 1,
+  "duration_ms": 1337,
+  "termination": "exited",
+  "output_bytes": 161,
+  "live_streaming": true
+}
